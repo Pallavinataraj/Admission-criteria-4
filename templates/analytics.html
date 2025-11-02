@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<h1>Analytics Dashboard</h1>
+<p class="lead">Comprehensive insights into placements, admissions, and feedback data.</p>
+
+<div class="text-center mb-4">
+    <a href="{{ url_for('analytics_export_pdf') }}" class="btn btn-primary">Export PDF Report</a>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title text-primary">{{ total_placements }}</h5>
+                <p class="card-text">Total Placements</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title text-success">{{ total_admissions }}</h5>
+                <p class="card-text">Total Admissions</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title text-info">{{ "%.1f"|format(avg_placement_rate) }}%</h5>
+                <p class="card-text">Avg Placement Rate</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title text-warning">{{ feedback_count }}</h5>
+                <p class="card-text">Feedback Entries</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row 1 -->
+<div class="row mb-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Placement Statistics by Year</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="placementChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Admission Trends by Department</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="admissionDeptChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row 2 -->
+<div class="row mb-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Admission Trends by Year</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="admissionYearChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Feedback Sentiment Distribution</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="feedbackChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Average Package Chart -->
+<div class="row mb-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Average Package Trends</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="packageChart" width="800" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Placement Statistics Chart
+    const placementCtx = document.getElementById('placementChart').getContext('2d');
+    const placementData = {
+        labels: {{ placement_years|tojson }},
+        datasets: [{
+            label: 'Placement Rate (%)',
+            data: {{ placement_rates|tojson }},
+            borderColor: 'rgb(75, 192, 192)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            tension: 0.1
+        }]
+    };
+    new Chart(placementCtx, {
+        type: 'line',
+        data: placementData,
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+    // Admission by Department Chart
+    const admissionDeptCtx = document.getElementById('admissionDeptChart').getContext('2d');
+    const admissionDeptData = {
+        labels: Object.keys({{ admission_departments|tojson }}),
+        datasets: [{
+            data: Object.values({{ admission_departments|tojson }}),
+            backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(54, 162, 235)',
+                'rgb(255, 205, 86)',
+                'rgb(75, 192, 192)',
+                'rgb(153, 102, 255)'
+            ]
+        }]
+    };
+    new Chart(admissionDeptCtx, {
+        type: 'pie',
+        data: admissionDeptData,
+        options: {
+            responsive: true
+        }
+    });
+
+    // Admission by Year Chart
+    const admissionYearCtx = document.getElementById('admissionYearChart').getContext('2d');
+    const admissionYearData = {
+        labels: Object.keys({{ admission_years|tojson }}),
+        datasets: [{
+            label: 'Admissions',
+            data: Object.values({{ admission_years|tojson }}),
+            borderColor: 'rgb(255, 159, 64)',
+            backgroundColor: 'rgba(255, 159, 64, 0.2)',
+            tension: 0.1
+        }]
+    };
+    new Chart(admissionYearCtx, {
+        type: 'line',
+        data: admissionYearData,
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // Feedback Sentiment Chart
+    const feedbackCtx = document.getElementById('feedbackChart').getContext('2d');
+    const feedbackData = {
+        labels: Object.keys({{ feedback_sentiments|tojson }}),
+        datasets: [{
+            data: Object.values({{ feedback_sentiments|tojson }}),
+            backgroundColor: [
+                'rgb(255, 99, 132)',
+                'rgb(255, 205, 86)',
+                'rgb(75, 192, 192)'
+            ]
+        }]
+    };
+    new Chart(feedbackCtx, {
+        type: 'doughnut',
+        data: feedbackData,
+        options: {
+            responsive: true
+        }
+    });
+
+    // Average Package Chart
+    const packageCtx = document.getElementById('packageChart').getContext('2d');
+    const packageData = {
+        labels: {{ placement_years|tojson }},
+        datasets: [{
+            label: 'Average Package (LPA)',
+            data: {{ avg_packages|tojson }},
+            borderColor: 'rgb(153, 102, 255)',
+            backgroundColor: 'rgba(153, 102, 255, 0.2)',
+            tension: 0.1
+        }]
+    };
+    new Chart(packageCtx, {
+        type: 'bar',
+        data: packageData,
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

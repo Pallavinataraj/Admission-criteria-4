@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Placement Results{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<h1>Placement Results</h1>
+<p class="lead">Track our students' success in securing placements across various companies and industries.</p>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Placement Statistics</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="placementChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>Year-wise Placement Data</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Total Students</th>
+                                <th>Placed Students</th>
+                                <th>Placement Rate</th>
+                                <th>Average Package</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for placement in placements %}
+                            <tr>
+                                <td>{{ placement.year }}</td>
+                                <td>{{ placement.total_students }}</td>
+                                <td>{{ placement.placed_students }}</td>
+                                <td>{{ "%.1f"|format(placement.placement_rate) }}%</td>
+                                <td>₹{{ placement.average_package }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Top Companies</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Google</li>
+                    <li class="list-group-item">Microsoft</li>
+                    <li class="list-group-item">Amazon</li>
+                    <li class="list-group-item">Infosys</li>
+                    <li class="list-group-item">TCS</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>Highest Package</h5>
+            </div>
+            <div class="card-body text-center">
+                <h3 class="text-success">₹18 LPA</h3>
+                <p class="text-muted">Computer Science Student</p>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>Placement Trends</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="trendChart" width="200" height="150"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Placement Rate Chart
+    const ctx = document.getElementById('placementChart').getContext('2d');
+    const placementData = {{ placements|tojson }};
+
+    const years = placementData.map(p => p.year);
+    const rates = placementData.map(p => p.placement_rate);
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: years,
+            datasets: [{
+                label: 'Placement Rate (%)',
+                data: rates,
+                borderColor: 'rgb(75, 192, 192)',
+                tension: 0.1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+    // Trend Chart
+    const trendCtx = document.getElementById('trendChart').getContext('2d');
+    new Chart(trendCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Placed', 'Not Placed'],
+            datasets: [{
+                data: [85, 15],
+                backgroundColor: [
+                    'rgb(75, 192, 192)',
+                    'rgb(255, 99, 132)'
+                ]
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+});
+</script>
+{% endblock %}

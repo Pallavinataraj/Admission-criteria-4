@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <h1>Admin Dashboard</h1>
+    <p class="lead">Manage placement data, admissions, gallery images, and view feedback.</p>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="fas fa-chart-bar fa-3x text-primary mb-3"></i>
+                    <h5>Placement Data</h5>
+                    <p>Update placement statistics</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#placementModal">Manage</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                    <h5>Admissions</h5>
+                    <p>View and manage admissions</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#admissionsModal">Manage</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <i class="fas fa-images fa-3x text-primary mb-3"></i>
+                    <h5>Gallery</h5>
+                    <p>Upload gallery images</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#galleryModal">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Recent Feedback</h5>
+                </div>
+                <div class="card-body" id="feedback-list">
+                    <div class="text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>System Statistics</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush" id="stats-list">
+                        <li class="list-group-item">Loading statistics...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Placement Modal -->
+<div class="modal fade" id="placementModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Manage Placement Data</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="placement-form">
+                    <div class="mb-3">
+                        <label for="placement-year" class="form-label">Year</label>
+                        <input type="number" class="form-control" id="placement-year" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="total-students" class="form-label">Total Students</label>
+                        <input type="number" class="form-control" id="total-students" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="placed-students" class="form-label">Placed Students</label>
+                        <input type="number" class="form-control" id="placed-students" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="average-package" class="form-label">Average Package (LPA)</label>
+                        <input type="number" step="0.1" class="form-control" id="average-package" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Placement Data</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Admissions Modal -->
+<div class="modal fade" id="admissionsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Manage Admissions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="admissions-list" class="mb-3">
+                    <div class="text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+                <form id="admission-form">
+                    <div class="mb-3">
+                        <label for="admission-name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="admission-name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="admission-department" class="form-label">Department</label>
+                        <select class="form-control" id="admission-department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="admission-year" class="form-label">Year</label>
+                        <input type="number" class="form-control" id="admission-year" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="admission-email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="admission-email" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Admission</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Gallery Modal -->
+<div class="modal fade" id="galleryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Upload Gallery Image</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="gallery-form">
+                    <div class="mb-3">
+                        <label for="gallery-file" class="form-label">Select Image</label>
+                        <input type="file" class="form-control" id="gallery-file" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload Image</button>
+                </form>
+                <div id="upload-progress" class="mt-3 d-none">
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+<script type="module">
+    import { collection, getDocs, addDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+    import { ref, uploadBytesResumable, getDownloadURL } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-storage.js";
+
+    // Load feedback
+    async function loadFeedback() {
+        const feedbackList = document.getElementById('feedback-list');
+        try {
+            const q = query(collection(window.db, 'feedback'), orderBy('timestamp', 'desc'), limit(5));
+            const querySnapshot = await getDocs(q);
+            let html = '';
+            querySnapshot.forEach((doc) => {
+                const data = doc.data();
+                html += `
+                    <div class="border-bottom mb-2 pb-2">
+                        <strong>${data.name}</strong> (${data.email})<br>
+                        <small class="text-muted">${new Date(data.timestamp.seconds * 1000).toLocaleDateString()}</small><br>
+                        ${data.message}
+                    </div>
+                `;
+            });
+            if (!html) html = '<p>No feedback available.</p>';
+            feedbackList.innerHTML = html;
+        } catch (error) {
+            feedbackList.innerHTML = '<p class="text-danger">Error loading feedback.</p>';
+        }
+    }
+
+    // Load statistics
+    async function loadStats() {
+        const statsList = document.getElementById('stats-list');
+        try {
+            const [admissionsSnap, feedbackSnap] = await Promise.all([
+                getDocs(collection(window.db, 'admissions')),
+                getDocs(collection(window.db, 'feedback'))
+            ]);
+            statsList.innerHTML = `
+                <li class="list-group-item">Total Admissions: ${admissionsSnap.size}</li>
+                <li class="list-group-item">Feedback Count: ${feedbackSnap.size}</li>
+            `;
+        } catch (error) {
+            statsList.innerHTML = '<li class="list-group-item text-danger">Error loading statistics.</li>';
+        }
+    }
+
+    // Placement form submission
+    document.getElementById('placement-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+            year: document.getElementById('placement-year').value,
+            total_students: parseInt(document.getElementById('total-students').value),
+            placed_students: parseInt(document.getElementById('placed-students').value),
+            placement_rate: (parseInt(document.getElementById('placed-students').value) / parseInt(document.getElementById('total-students').value)) * 100,
+            average_package: parseFloat(document.getElementById('average-package').value)
+        };
+        try {
+            await addDoc(collection(window.db, 'placements'), data);
+            alert('Placement data saved successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('placementModal')).hide();
+        } catch (error) {
+            alert('Error saving placement data: ' + error.message);
+        }
+    });
+
+    // Admission form submission
+    document.getElementById('admission-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = {
+            name: document.getElementById('admission-name').value,
+            department: document.getElementById('admission-department').value,
+            year: document.getElementById('admission-year').value,
+            email: document.getElementById('admission-email').value,
+            timestamp: new Date()
+        };
+        try {
+            await addDoc(collection(window.db, 'admissions'), data);
+            alert('Admission added successfully!');
+            loadAdmissions();
+            document.getElementById('admission-form').reset();
+        } catch (error) {
+            alert('Error adding admission: ' + error.message);
+        }
+    });
+
+    // Load admissions
+    async function loadAdmissions() {
+        const admissionsList = document.getElementById('admissions-list');
+        try {
+            const querySnapshot = await getDocs(collection(window.db, 'admissions'));
+            let html = '<h6>Recent Admissions:</h6><ul class="list-group mb-3">';
+            querySnapshot.forEach((doc) => {
+                const data = doc.data();
+                html += `<li class="list-group-item">${data.name} - ${data.department} (${data.year})</li>`;
+            });
+            html += '</ul>';
+            admissionsList.innerHTML = html;
+        } catch (error) {
+            admissionsList.innerHTML = '<p class="text-danger">Error loading admissions.</p>';
+        }
+    }
+
+    // Gallery upload
+    document.getElementById('gallery-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const file = document.getElementById('gallery-file').files[0];
+        if (!file) return;
+
+        const progressDiv = document.getElementById('upload-progress');
+        const progressBar = progressDiv.querySelector('.progress-bar');
+        progressDiv.classList.remove('d-none');
+
+        const storageRef = ref(window.storage, `gallery/${Date.now()}_${file.name}`);
+        const uploadTask = uploadBytesResumable(storageRef, file);
+
+        uploadTask.on('state_changed',
+            (snapshot) => {
+                const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                progressBar.style.width = progress + '%';
+            },
+            (error) => {
+                alert('Upload failed: ' + error.message);
+                progressDiv.classList.add('d-none');
+            },
+            async () => {
+                alert('Image uploaded successfully!');
+                progressDiv.classList.add('d-none');
+                bootstrap.Modal.getInstance(document.getElementById('galleryModal')).hide();
+            }
+        );
+    });
+
+    // Initialize
+    loadFeedback();
+    loadStats();
+    loadAdmissions();
+</script>
+{% endblock %}

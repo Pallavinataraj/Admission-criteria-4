@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+<h1>Contact Us</h1>
+<p class="lead">Get in touch with us for inquiries about our automation systems and NAAC Criterion 4 initiatives.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Contact Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                    <strong>Address:</strong><br>
+                    College Name<br>
+                    City, State - PIN Code<br>
+                    Country
+                </div>
+                <div class="mb-3">
+                    <i class="fas fa-phone text-primary me-2"></i>
+                    <strong>Phone:</strong><br>
+                    +91-XXXXXXXXXX
+                </div>
+                <div class="mb-3">
+                    <i class="fas fa-envelope text-primary me-2"></i>
+                    <strong>Email:</strong><br>
+                    info@college.edu
+                </div>
+                <div class="mb-3">
+                    <i class="fas fa-clock text-primary me-2"></i>
+                    <strong>Office Hours:</strong><br>
+                    Monday - Friday: 9:00 AM - 5:00 PM
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Location Map</h5>
+            </div>
+            <div class="card-body">
+                <div class="embed-responsive embed-responsive-16by9">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.5!2d77.6!3d12.97!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDU4JzAwLjAiTiA3N8KwMzYnMDAuMCJF!5e0!3m2!1sen!2sin!4v1630000000000!5m2!1sen!2sin"
+                        width="100%"
+                        height="300"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <h2>Department Contacts</h2>
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-cogs fa-3x text-primary mb-3"></i>
+                    <h6>IT Department</h6>
+                    <p>automation@college.edu</p>
+                    <p>+91-XXXXXXXXXX</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                    <h6>Library</h6>
+                    <p>library@college.edu</p>
+                    <p>+91-XXXXXXXXXX</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-graduation-cap fa-3x text-primary mb-3"></i>
+                    <h6>Academics</h6>
+                    <p>academics@college.edu</p>
+                    <p>+91-XXXXXXXXXX</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Automation Modules{% endblock %}
+
+{% block content %}
+<h1>Automation in College Infrastructure</h1>
+<p class="lead">Explore how automation enhances our college's infrastructure and learning resources to meet NAAC Criterion 4 standards.</p>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <img src="{{ url_for('static', filename='img/library-automation.jpg') }}" class="card-img-top" alt="Library Automation">
+            <div class="card-body">
+                <h5 class="card-title">Library Automation</h5>
+                <p class="card-text">Our automated library system includes digital cataloging, RFID-based book tracking, automated check-in/out processes, and online reservation systems.</p>
+                <h6>Benefits:</h6>
+                <ul>
+                    <li>24/7 access to resources</li>
+                    <li>Real-time inventory management</li>
+                    <li>Reduced manual errors</li>
+                    <li>Enhanced user experience</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <img src="{{ url_for('static', filename='img/lab-automation.jpg') }}" class="card-img-top" alt="Laboratory Automation">
+            <div class="card-body">
+                <h5 class="card-title">Laboratory Automation</h5>
+                <p class="card-text">Automated monitoring and control systems for laboratory equipment, including temperature control, safety alerts, and data logging.</p>
+                <h6>Benefits:</h6>
+                <ul>
+                    <li>Improved safety protocols</li>
+                    <li>Precise experiment tracking</li>
+                    <li>Energy efficiency</li>
+                    <li>Remote monitoring capabilities</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <img src="{{ url_for('static', filename='img/lms.jpg') }}" class="card-img-top" alt="Learning Management System">
+            <div class="card-body">
+                <h5 class="card-title">Learning Management System (LMS)</h5>
+                <p class="card-text">Integrated platform for course management, automated assessment, progress tracking, and collaborative learning tools.</p>
+                <h6>Benefits:</h6>
+                <ul>
+                    <li>Personalized learning paths</li>
+                    <li>Automated grading systems</li>
+                    <li>Real-time progress monitoring</li>
+                    <li>Enhanced student engagement</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <img src="{{ url_for('static', filename='img/it-infrastructure.jpg') }}" class="card-img-top" alt="IT Infrastructure">
+            <div class="card-body">
+                <h5 class="card-title">IT Infrastructure Automation</h5>
+                <p class="card-text">Automated network management, server monitoring, cybersecurity systems, and cloud-based resource allocation.</p>
+                <h6>Benefits:</h6>
+                <ul>
+                    <li>Improved system reliability</li>
+                    <li>Proactive maintenance</li>
+                    <li>Enhanced security</li>
+                    <li>Scalable resource management</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-5">
+    <h2>Automation Impact on NAAC Criterion 4</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="text-center">
+                <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                <h5>Efficiency</h5>
+                <p>Automation reduces manual processes by 70%, allowing staff to focus on strategic tasks.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center">
+                <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                <h5>Reliability</h5>
+                <p>Automated systems ensure consistent performance and minimize human errors.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center">
+                <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                <h5>Accessibility</h5>
+                <p>24/7 access to resources and services enhances the overall learning experience.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+{% endblock %}

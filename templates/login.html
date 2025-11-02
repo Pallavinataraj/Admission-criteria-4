@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Admin Login</h5>
+            </div>
+            <div class="card-body">
+                <div id="login-form">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" required>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="login-btn">Login</button>
+                </div>
+                <div id="loading" class="text-center d-none">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div id="message" class="mt-3"></div>
+            </div>
+        </div>
+
+        <div class="text-center mt-3">
+            <p>Don't have an account? <a href="{{ url_for('contact') }}">Contact Admin</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module">
+    import { signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+
+    document.getElementById('login-btn').addEventListener('click', async () => {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const messageDiv = document.getElementById('message');
+        const loginForm = document.getElementById('login-form');
+        const loading = document.getElementById('loading');
+
+        if (!email || !password) {
+            messageDiv.innerHTML = '<div class="alert alert-danger">Please fill in all fields.</div>';
+            return;
+        }
+
+        loginForm.classList.add('d-none');
+        loading.classList.remove('d-none');
+        messageDiv.innerHTML = '';
+
+        try {
+            const userCredential = await signInWithEmailAndPassword(window.auth, email, password);
+            messageDiv.innerHTML = '<div class="alert alert-success">Login successful! Redirecting...</div>';
+            setTimeout(() => {
+                window.location.href = '/admin';
+            }, 1000);
+        } catch (error) {
+            loginForm.classList.remove('d-none');
+            loading.classList.add('d-none');
+            messageDiv.innerHTML = '<div class="alert alert-danger">Login failed: ' + error.message + '</div>';
+        }
+    });
+</script>
+{% endblock %}
